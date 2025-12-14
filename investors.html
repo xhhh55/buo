@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>SKY GENERATOR | صفحة المستثمرين</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="صفحة المستثمرين في مشروع Sky Generator - طبقة وسيط لا مركزي للفوركس والأسهم، مع توضيح نموذج العمل، خطة التوسع، ورؤية جعل المشروع قانونياً في العراق كمزوّد تكنولوجيا وساطة.">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg:#020617;
+      --bg-soft:#050816;
+      --card:#020617;
+      --accent:#f5b643;
+      --accent-soft:#facc6b;
+      --accent-dark:#8b5a14;
+      --ink:#f9fafb;
+      --muted:#9ca3af;
+      --line:#1f2933;
+      --blue:#0f172a;
+      --radius-xl:26px;
+      --radius-lg:18px;
+      --shadow-soft:0 14px 45px rgba(0,0,0,.65);
+      --shadow-card:0 10px 30px rgba(0,0,0,.55);
+    }
+
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:'Tajawal',system-ui,sans-serif;
+      background:radial-gradient(circle at top,#020617 0,#020617 45%,#000 100%);
+      color:var(--ink);
+      scroll-behavior:smooth;
+    }
+    a{text-decoration:none;color:inherit;}
+    img{max-width:100%;display:block;}
+
+    /* NAV */
+    .nav{
+      position:fixed;
+      top:0;right:0;left:0;
+      z-index:50;
+      background:linear-gradient(to bottom,rgba(2,6,23,.98),rgba(2,6,23,.75),transparent);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(148,163,184,.15);
+    }
+    .nav-inner{
+      max-width:1180px;
+      margin:auto;
+      padding:14px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .nav-brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .nav-logo{
+      width:44px;
+      height:44px;
+      border-radius:999px;
+      background:radial-gradient(circle at 30% 0%,#1d4ed8,#020617);
+      border:1px solid rgba(250,204,21,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 0 30px rgba(250,204,21,.2);
+    }
+    .nav-logo img{
+      width:30px;
+      height:30px;
+      object-fit:contain;
+    }
+    .nav-title{
+      display:flex;
+      flex-direction:column;
+      line-height:1.1;
+    }
+    .nav-title span:first-child{
+      font-weight:800;
+      letter-spacing:.14em;
+      font-size:.78rem;
+      color:var(--accent-soft);
+      text-transform:uppercase;
+    }
+    .nav-title span:last-child{
+      font-size:.8rem;
+      color:var(--muted);
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      font-size:.9rem;
+      color:var(--muted);
+    }
+    .nav-links a{
+      position:relative;
+      padding-bottom:2px;
+    }
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      right:0;bottom:0;
+      width:0;height:2px;
+      background:linear-gradient(to left,var(--accent),var(--accent-soft));
+      transition:width .2s ease-out;
+      border-radius:999px;
+    }
+    .nav-links a:hover{
+      color:var(--ink);
+    }
+    .nav-links a:hover::after{
+      width:100%;
+    }
+    .nav-cta{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .btn{
+      border:none;
+      outline:none;
+      cursor:pointer;
+      font-family:inherit;
+      font-size:.9rem;
+      font-weight:600;
+      border-radius:999px;
+      padding:9px 20px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition:all .2s ease-out;
+      white-space:nowrap;
+    }
+    .btn-primary{
+      background:radial-gradient(circle at 10% 0%,var(--accent-soft),var(--accent-dark));
+      color:#111827;
+      box-shadow:0 10px 25px rgba(0,0,0,.6);
+    }
+    .btn-primary:hover{
+      transform:translateY(-1px);
+      box-shadow:0 16px 40px rgba(0,0,0,.8);
+    }
+    .btn-ghost{
+      background:rgba(15,23,42,.7);
+      color:var(--muted);
+      border:1px solid rgba(148,163,184,.4);
+    }
+    .btn-ghost:hover{
+      border-color:var(--accent-soft);
+      color:var(--accent-soft);
+      background:rgba(15,23,42,.9);
+    }
+    .nav-toggle{
+      display:none;
+      font-size:1.2rem;
+      color:var(--ink);
+      background:none;
+      border:none;
+      cursor:pointer;
+    }
+
+    main{padding-top:84px;}
+
+    .section{
+      max-width:1180px;
+      margin:0 auto;
+      padding:40px 20px 60px;
+    }
+    .section-header{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-bottom:26px;
+    }
+    .section-kicker{
+      font-size:.8rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--accent-soft);
+    }
+    .section-title{
+      font-size:1.8rem;
+      margin:0;
+    }
+    .section-sub{
+      font-size:.95rem;
+      color:var(--muted);
+      max-width:40rem;
+    }
+
+    .hero-investor{
+      display:grid;
+      grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+      gap:30px;
+      align-items:flex-start;
+      padding-top:20px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:.8rem;
+      padding:4px 12px;
+      border-radius:999px;
+      background:rgba(15,23,42,.9);
+      border:1px solid rgba(148,163,184,.4);
+      color:var(--muted);
+      margin-bottom:14px;
+    }
+    .badge i{color:var(--accent-soft);font-size:.85rem;}
+
+    .hero-points{
+      margin-top:14px;
+      list-style:none;
+      padding:0;
+      display:grid;
+      gap:6px;
+      font-size:.9rem;
+      color:var(--muted);
+    }
+    .hero-points li{
+      display:flex;
+      gap:8px;
+    }
+    .hero-points i{
+      margin-top:4px;
+      font-size:.7rem;
+      color:var(--accent-soft);
+    }
+
+    .card{
+      background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(15,23,42,.8));
+      border-radius:var(--radius-lg);
+      border:1px solid rgba(148,163,184,.35);
+      padding:20px 18px;
+      box-shadow:var(--shadow-card);
+    }
+    .card h3{
+      margin:0 0 10px;
+      font-size:1.05rem;
+    }
+    .card p{
+      margin:0 0 10px;
+      font-size:.9rem;
+      color:var(--muted);
+    }
+    .card small{
+      font-size:.8rem;
+      color:#f97373;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px;
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+    }
+
+    .metric{
+      padding:10px 12px;
+      border-radius:18px;
+      background:rgba(15,23,42,.9);
+      border:1px solid rgba(30,64,175,.7);
+      margin-top:6px;
+    }
+    .metric-label{
+      font-size:.75rem;
+      color:var(--muted);
+      margin-bottom:4px;
+    }
+    .metric-value{
+      font-size:.95rem;
+      font-weight:700;
+      color:var(--accent-soft);
+    }
+
+    .tag-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:8px;
+    }
+    .tag{
+      font-size:.78rem;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,.4);
+      color:var(--muted);
+      background:rgba(15,23,42,.8);
+    }
+
+    .list{
+      list-style:none;
+      padding:0;
+      margin:8px 0 0;
+      display:grid;
+      gap:6px;
+      font-size:.88rem;
+      color:var(--muted);
+    }
+    .list li{
+      display:flex;
+      gap:8px;
+    }
+    .list li i{
+      margin-top:3px;
+      font-size:.7rem;
+      color:var(--accent-soft);
+    }
+
+    .note{
+      font-size:.8rem;
+      color:#f97373;
+      margin-top:8px;
+    }
+
+    .cta-box{
+      margin-top:10px;
+      padding:14px 12px;
+      border-radius:18px;
+      border:1px dashed rgba(250,204,21,.6);
+      background:rgba(15,23,42,.8);
+      font-size:.87rem;
+      color:var(--muted);
+    }
+    .cta-box strong{color:var(--accent-soft);}
+
+    footer{
+      border-top:1px solid rgba(15,23,42,1);
+      padding:18px 20px 26px;
+      margin-top:30px;
+      background:#020617;
+      font-size:.78rem;
+      color:var(--muted);
+    }
+    .footer-inner{
+      max-width:1180px;
+      margin:auto;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .footer-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+    .footer-links a{
+      color:var(--muted);
+    }
+    .footer-links a:hover{
+      color:var(--accent-soft);
+    }
+
+    @media (max-width:960px){
+      .hero-investor{
+        grid-template-columns:minmax(0,1fr);
+      }
+      .grid-2,
+      .grid-3{
+        grid-template-columns:minmax(0,1fr);
+      }
+    }
+    @media (max-width:768px){
+      .nav-links{
+        position:absolute;
+        inset:56px 12px auto;
+        background:rgba(15,23,42,.98);
+        border-radius:18px;
+        border:1px solid rgba(148,163,184,.35);
+        flex-direction:column;
+        padding:12px 14px;
+        transform-origin:top;
+        transform:scaleY(0);
+        opacity:0;
+        pointer-events:none;
+        transition:all .18s ease-out;
+      }
+      .nav-links.open{
+        transform:scaleY(1);
+        opacity:1;
+        pointer-events:auto;
+      }
+      .nav-toggle{display:block;}
+      .nav-inner{padding-inline:16px;}
+      .section{
+        padding-inline:16px;
+      }
+      .section-title{
+        font-size:1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo">
+          <img src="sky-generator-logo.png" alt="Sky Generator Logo">
+        </div>
+        <div class="nav-title">
+          <span>SKY GENERATOR</span>
+          <span>صفحة المستثمرين</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#top">الصفحة الرئيسية</a>
+        <a href="#model">نموذج العمل</a>
+        <a href="#iraq">الوضع القانوني في العراق</a>
+        <a href="#roadmap">خطة التنفيذ</a>
+        <a href="#contact">تواصل للاستثمار</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button class="btn btn-ghost" onclick="location.href='index.html#waitlist'">
+          <i class="fa-regular fa-paper-plane"></i>
+          تجربة مبكرة
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / INTRO -->
+    <section class="section">
+      <div class="hero-investor">
+        <div>
+          <div class="section-header">
+            <div class="section-kicker">صفحة مخصصة للمستثمرين</div>
+            <h1 class="section-title">لماذا Sky Generator فرصة مختلفة في عالم الفِن تك والوساطة؟</h1>
+            <p class="section-sub">
+              Sky Generator مشروع فِن تك يبني طبقة وسيط لا مركزي (De–Broker Layer)
+              تربط المتداولين في العالم العربي والعالم بشبكة من الوسطاء والبورصات المرخّصة،
+              مع تركيز خاص على بناء نموذج قانوني سليم في العراق والمنطقة.
+            </p>
+          </div>
+          <div class="badge">
+            <i class="fa-solid fa-circle-nodes"></i>
+            مشروع فِن تك عربي برؤية إقليمية وعالمية
+          </div>
+          <ul class="hero-points">
+            <li>
+              <i class="fa-solid fa-check"></i>
+              طبقة ربط تقنية بين المتداول والوسيط المرخّص، بدون استلام أموال العملاء.
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              نموذج ربح يعتمد على مشاركة العمولات (Revenue Share) والاشتراكات وخدمات الـ API.
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              تصميم قانوني يمكن مواءمته مع البيئة التنظيمية في العراق ودول عربية أخرى.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>نظرة سريعة للمستثمر</h3>
+          <p>
+            Sky Generator ليس وسيط فوركس تقليدي، بل طبقة وسيط لا مركزي تعزز
+            الشفافية وتخفّف المخاطر التشغيلية عن الوسطاء والمتداولين في آن واحد.
+          </p>
+          <div class="metric">
+            <div class="metric-label">فرصة السوق المستهدفة (MENA + العراق)</div>
+            <div class="metric-value">+ ملايين المتداولين المحتملين</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">نموذج العمل الأساسي</div>
+            <div class="metric-value">Revenue Share · اشتراكات · API</div>
+          </div>
+          <p class="note">
+            هذه الصفحة ليست عرضاً لاستثمار عام أو دعوة للاكتتاب، وإنما توضيح
+            لرؤية المشروع للمستثمرين المهتمين بالفِن تك.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS MODEL -->
+    <section class="section" id="model">
+      <div class="section-header">
+        <div class="section-kicker">نموذج العمل</div>
+        <h2 class="section-title">كيف يحقق Sky Generator دخلاً؟</h2>
+        <p class="section-sub">
+          نموذج العمل مصمم ليكون مرنًا، قابلًا للتوسع، ولا يعتمد على الاحتفاظ
+          بأموال العملاء، بل على القيمة التقنية التي تقدمها المنصة لشركاء الوساطة
+          والمتداولين.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. مشاركة العمولات مع الوسطاء</h3>
+          <p>
+            عند ربط متداول بحساب لدى وسيط مرخّص، يحصل Sky Generator على نسبة
+            من السبريد أو العمولة التي يتقاضاها الوسيط، بدون زيادة تكلفة التداول
+            على العميل.
+          </p>
+          <ul class="list">
+            <li><i class="fa-solid fa-circle-dot"></i>نظام IB / Introducing Broker.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>عمولات متكررة بناءً على حجم التداول.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>لا يتم تحصيل أي ودائع لدى المنصة نفسها.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2. اشتراكات للمتداولين المحترفين</h3>
+          <p>
+            تقديم طبقات اشتراك مدفوعة للمتداولين والمؤسسات الذين يحتاجون
+            إلى أدوات متقدمة.
+          </p>
+          <ul class="list">
+            <li><i class="fa-solid fa-circle-dot"></i>أدوات تحليل سيولة وأسعار مجمّعة.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>تقارير متقدمة وإشعارات تنفيذ.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>إدارة عدة حسابات وربطها من مكان واحد.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3. واجهات برمجية (APIs) وWhite Label</h3>
+          <p>
+            توفير بيانات الأسعار المجمّعة، وطبقة التوجيه كخدمة SaaS
+            لشركات فِن تك وبنوك رقمية ومنصات أخرى.
+          </p>
+          <ul class="list">
+            <li><i class="fa-solid fa-circle-dot"></i>اشتراكات API شهرية / سنوية.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>حلول White Label لوسطاء محليين.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>إيرادات من مشاريع تكامل مخصصة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta-box" style="margin-top:24px;">
+        <strong>ملحوظة للمستثمر:</strong>
+        يمكن تعديل نسب مشاركة العمولات ونموذج الاشتراك حسب السوق المستهدف،
+        مع الحفاظ على المبدأ الأساسي: المنصة لا تعمل كبنك أو كحافظ أموال بل كمزوّد تكنولوجيا وساطة.
+      </div>
+    </section>
+
+    <!-- IRAQ LEGAL POSITION -->
+    <section class="section" id="iraq">
+      <div class="section-header">
+        <div class="section-kicker">الوضع القانوني في العراق (تصور مبدئي)</div>
+        <h2 class="section-title">كيف نجعل Sky Generator قانونياً كوسيط فوركس / مزوّد تكنولوجيا وساطة عراقي؟</h2>
+        <p class="section-sub">
+          العراق لديه إطار تنظيمي للأوراق المالية والبنوك عبر جهات مثل البنك
+          المركزي العراقي وهيئة الأوراق المالية. رؤية Sky Generator هي العمل
+          ضمن هذا الإطار عبر تعريف المشروع كمزوّد تكنولوجيا وساطة، وربطه
+          بوسطاء مرخّصين محلياً أو خارجياً.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>أولاً: التعريف القانوني الصحيح</h3>
+          <p>
+            بدلاً من أن يكون Sky Generator "وسيط فوركس غير مرخّص"، يتم
+            تعريفه كشركة فِن تك عراقية/إقليمية تقدّم:
+          </p>
+          <ul class="list">
+            <li><i class="fa-solid fa-scale-balanced"></i>خدمات تكنولوجيا مالية (Fintech Services).</li>
+            <li><i class="fa-solid fa-scale-balanced"></i>منصة ربط بين المتداول والوسيط المرخّص.</li>
+            <li><i class="fa-solid fa-scale-balanced"></i>خدمات دعم وتحليل وواجهة تداول تقنية فقط.</li>
+          </ul>
+          <p class="note">
+            التراخيص الأساسية للتعامل في الفوركس والأسهم تبقى لدى
+            الوسطاء المحليين/الدوليين المرخّصين، وليس لدى المنصة نفسها.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>ثانياً: خطوات عامة مقترحة (يحددها محامي مختص)</h3>
+          <p>بصورة عامة يمكن أن تشمل مراحل التقنين في العراق ما يلي:</p>
+          <ul class="list">
+            <li><i class="fa-solid fa-list-check"></i>تأسيس شركة عراقية (مثل: شركة تكنولوجيا معلومات / خدمات مالية رقمية).</li>
+            <li><i class="fa-solid fa-list-check"></i>تسجيل النشاط لدى الجهات المختصة كخدمات فنية وتقنية متعلقة بالتداول.</li>
+            <li><i class="fa-solid fa-list-check"></i>إبرام عقود واضحة مع وسطاء مرخّصين خارج العراق لتقديم خدمات الربط.</li>
+            <li><i class="fa-solid fa-list-check"></i>الحصول على أي موافقات إضافية مطلوبة إذا تم تقديم منتجات استثمارية معينة عبر شركاء محليين.</li>
+          </ul>
+          <p class="note">
+            هذه النقاط ليست استشارة قانونية، بل تصور مبدئي يجب مراجعته مع
+            محامين ومتخصصين في التشريعات العراقية والتنظيم المالي.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:22px;">
+        <div class="card">
+          <h3>ثالثاً: جعل المنصة "غير حافظة للأموال"</h3>
+          <p>
+            لتقليل المتطلبات الرقابية، يتم تصميم Sky Generator بحيث:
+          </p>
+          <ul class="list">
+            <li><i class="fa-solid fa-shield-halved"></i>لا تستقبل أو تحفظ أموال العملاء أو ودائعهم.</li>
+            <li><i class="fa-solid fa-shield-halved"></i>لا تقدّم منتجات استثمارية مضمونة أو صناديق.</li>
+            <li><i class="fa-solid fa-shield-halved"></i>لا تدير محافظ أو تتخذ قرارات تداول بدلاً عن العميل.</li>
+            <li><i class="fa-solid fa-shield-halved"></i>تعمل كقناة أو واجهة تقنية لتمرير الأوامر إلى الوسطاء المرخّصين.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>رابعاً: سياسة مخاطر ولوائح داخلية</h3>
+          <p>
+            لتقوية الموقف القانوني والأمان التشغيلي في العراق، يتم اعتماد:
+          </p>
+          <ul class="list">
+            <li><i class="fa-solid fa-file-contract"></i>شروط استخدام واضحة تحدد مسؤوليات المنصة والوسيط والعميل.</li>
+            <li><i class="fa-solid fa-file-contract"></i>سياسة "اعرف عميلك" (KYC) بالتعاون مع الوسطاء.</li>
+            <li><i class="fa-solid fa-file-contract"></i>التزام بمبادئ مكافحة غسل الأموال (AML) وفق القوانين المعمول بها.</li>
+            <li><i class="fa-solid fa-file-contract"></i>تنبيهات مخاطر بارزة باللغة العربية في كل خطوة تداول.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <strong>خلاصة للمستثمر:</strong>
+        الهدف في العراق ليس منافسة البنوك أو الجهات الرقابية، بل بناء شركة
+        فِن تك قانونية تكون حلقة وصل تكنولوجية بين المتداول العراقي والوسطاء
+        المرخّصين عالمياً، مع التزام واسع بكل المتطلبات التنظيمية والرقابية
+        التي يحددها المستشارون القانونيون.
+      </div>
+    </section>
+
+    <!-- EXECUTION ROADMAP -->
+    <section class="section" id="roadmap">
+      <div class="section-header">
+        <div class="section-kicker">خطة التنفيذ للمستثمر</div>
+        <h2 class="section-title">مراحل بناء المشروع من منظور استثماري</h2>
+        <p class="section-sub">
+          لتقليل المخاطر وتعظيم القيمة، يتم تقسيم تنفيذ Sky Generator إلى
+          مراحل واضحة يمكن تمويل كل واحدة منها بشكل تدريجي.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>المرحلة 1 · MVP تقني (6–9 أشهر)</h3>
+          <ul class="list">
+            <li><i class="fa-solid fa-circle-dot"></i>تطوير الواجهة الأساسية (ويب) ولوحة تحكم المتداول.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>تكامل تجريبي مع بيانات أسعار (Mock) أو حسابات تجريبية.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>بناء نسخة أولية من طبقة التوجيه (Routing Engine).</li>
+            <li><i class="fa-solid fa-circle-dot"></i>إطلاق تجريبي مغلق لمجموعة صغيرة من المستخدمين.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>المرحلة 2 · شراكات وتنظيم (6–12 شهر)</h3>
+          <ul class="list">
+            <li><i class="fa-solid fa-circle-dot"></i>إبرام شراكات مع وسطاء مرخّصين في الخارج ودول مختارة.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>مراجعة قانونية متكاملة للوضع في العراق ودول عربية رئيسية.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>إطلاق حقيقي محدود جغرافيًا (دول محددة).</li>
+            <li><i class="fa-solid fa-circle-dot"></i>اختبارات أمان وتدقيق للعقود الذكية المستخدمة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>المرحلة 3 · توسع تجاري وإقليمي</h3>
+          <ul class="list">
+            <li><i class="fa-solid fa-circle-dot"></i>توسيع شبكة الوسطاء ومزوّدي السيولة.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>إطلاق اشتراكات للمحترفين وخدمات API.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>فتح مكاتب تمثيل/شراكات في دول عربية مختارة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>المرحلة 4 · حلول مؤسسية ومصرفية</h3>
+          <ul class="list">
+            <li><i class="fa-solid fa-circle-dot"></i>تقديم حلول White Label للبنوك الرقمية وشركات الاستثمار.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>بناء طبقة تقارير مؤسسية وإدارة مخاطر متقدمة.</li>
+            <li><i class="fa-solid fa-circle-dot"></i>دراسة خيارات ترخيص إضافية إذا لزم الأمر في أسواق محددة.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / INVEST -->
+    <section class="section" id="contact">
+      <div class="section-header">
+        <div class="section-kicker">تواصل للاستثمار أو الشراكة</div>
+        <h2 class="section-title">مهتم بدور مستثمر أو شريك استراتيجي؟</h2>
+        <p class="section-sub">
+          إذا كنت مستثمراً، وسيطاً مرخّصاً، أو جهة فِن تك ترغب في التعاون، يمكننا
+          مشاركة عرض تفصيلي (Deck) وخارطة طريق مالية بعد توقيع اتفاقية سرّية (NDA).
+        </p>
+      </div>
+
+      <div class="card">
+        <p>
+          هذه الصفحة لتوضيح الفكرة العامة فقط. أي اتفاق استثماري أو شراكة
+          سيكون خاضعاً لمراجعة قانونية ومالية كاملة، مع تحديد:
+        </p>
+        <ul class="list">
+          <li><i class="fa-solid fa-circle-info"></i>نسبة الحصص / الملكية.</li>
+          <li><i class="fa-solid fa-circle-info"></i>حجم الاستثمار المطلوب لكل مرحلة.</li>
+          <li><i class="fa-solid fa-circle-info"></i>التزامات كل طرف (تقنية، قانونية، تشغيلية).</li>
+        </ul>
+
+        <div class="cta-box" style="margin-top:14px;">
+          <p>
+            للتواصل الأولي يمكن استخدام البريد:
+            <strong><a href="mailto:invest@skygenerator.io">invest@skygenerator.io</a></strong>
+            أو النموذج التالي:
+          </p>
+          <form onsubmit="handleInvestorForm(event)" style="margin-top:10px;display:grid;gap:10px;">
+            <input type="text" id="invName" placeholder="الاسم الكامل" required
+                   style="padding:9px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.4);background:rgba(15,23,42,.9);color:var(--ink);font-family:inherit;font-size:.85rem;">
+            <input type="email" id="invEmail" placeholder="البريد الإلكتروني" required
+                   style="padding:9px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.4);background:rgba(15,23,42,.9);color:var(--ink);font-family:inherit;font-size:.85rem;">
+            <textarea id="invMsg" rows="3" placeholder="اكتب باختصار نوع التعاون أو الاستثمار الذي تفكر به"
+                      style="padding:9px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.4);background:rgba(15,23,42,.9);color:var(--ink);font-family:inherit;font-size:.85rem;resize:vertical;"></textarea>
+            <button class="btn btn-primary" type="submit" style="justify-content:center;">
+              إرسال اهتمام استثماري مبدئي
+              <i class="fa-regular fa-paper-plane"></i>
+            </button>
+          </form>
+          <small class="note">
+            هذا النموذج تجريبي على الواجهة فقط، ويتطلب ربطاً بنظام بريد أو CRM
+            حقيقي في المرحلة الفعلية للمشروع.
+          </small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        © <span id="year"></span> Sky Generator. هذه الصفحة لتوضيح الفكرة للمستثمرين وليست دعوة عامة للاكتتاب أو عرضاً منظماً للأوراق المالية.
+      </div>
+      <div class="footer-links">
+        <a href="index.html#about">عن المشروع</a>
+        <span>·</span>
+        <a href="#iraq">الوضع القانوني في العراق</a>
+        <span>·</span>
+        <a href="mailto:invest@skygenerator.io">تواصل للاستثمار</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
+    navToggle && navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks && navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    function handleInvestorForm(e){
+      e.preventDefault();
+      alert('تم تسجيل اهتمامك الاستثماري مبدئياً. في النسخة الفعلية سيتم إرسال بياناتك إلى فريق Sky Generator للتواصل معك.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
